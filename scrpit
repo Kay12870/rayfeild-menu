@@ -1,0 +1,46 @@
+-- Rayfield UI Library (https://rayfield.dev/)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/shlexware/Rayfield/main/Source.lua"))()
+
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/shlexware/Rayfield/main/Source.lua"))()
+
+local Window = Library:CreateWindow("Brainrot Exploit")
+
+-- Prompted Rayfield Menu
+local PromptedRayfield = Window:CreateTab("Rayfield Menu")
+local PromptedRayfieldSection = PromptedRayfield:CreateSection("Prompted Rayfield")
+local PromptedRayfieldButton = PromptedRayfieldSection:CreateButton("Prompt Rayfield UI", function()
+    print("Prompting Rayfield UI...")
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/shlexware/Rayfield/main/Source.lua"))()
+end)
+
+-- Speed
+local Speed = Window:CreateTab("Speed")
+local SpeedSection = Speed:CreateSection("Speed")
+local SpeedSlider = SpeedSection:CreateSlider("Walk Speed", 16, 100, 1, function(value)
+    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = value
+end)
+
+-- NoClip
+local NoClip = Window:CreateTab("NoClip")
+local NoClipSection = NoClip:CreateSection("NoClip")
+local NoClipToggle = NoClipSection:CreateToggle("NoClip", function(state)
+    local player = game.Players.LocalPlayer
+    local character = player.Character or player.CharacterAdded:Wait()
+    local humanoid = character:FindFirstChildOfClass("Humanoid")
+
+    if state then
+        humanoid:ChangeState("NoClip")
+    else
+        humanoid:ChangeState("Walking")
+    end
+end)
+
+-- Teleporting
+local Teleporting = Window:CreateTab("Teleporting")
+local TeleportingSection = Teleporting:CreateSection("Teleporting")
+local TeleportingTextBox = TeleportingSection:CreateTextBox("Teleport to Part (Format: Workspace.Part)", function(value)
+    local part = workspace:FindFirstDescendant(value)
+    if part then
+        game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = part.CFrame
+    end
+end)
